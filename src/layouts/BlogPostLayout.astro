@@ -8,6 +8,7 @@ import { Icon } from "astro-icon/components";
 import { SEO } from "astro-seo";
 import { createExcerpt } from "@src/utils/excerpt";
 import { getPostSeries } from "@src/utils/posts";
+import { favicon } from "@src/utils/favicon-cache";
 
 import config from "@src/config.ts";
 
@@ -40,6 +41,14 @@ const currentSlug =
         ?.replace(/\.mdx$/, "") ??
     "";
 const series = await getPostSeries(currentSlug);
+
+const linkItems = await Promise.all(
+    (links ?? []).map(async (link: Link) => {
+        const [, firstWord, rest] = link.name.match(/^(\S*)([\s\S]*)$/)!;
+
+        return { ...link, firstWord, rest, favicon: await favicon(link.url) };
+    }),
+);
 ---
 
 <RootLayout title={title}>
@@ -163,10 +172,16 @@ const series = await getPostSeries(currentSlug);
                     <h3 class="text-xl font-semibold mt-3 mb-3">Links</h3>
 
                     <ul class="list-disc ml-8 mb-8">
-                        {links.map((link: Link) => (
+                        {linkItems.map((link) => (
                             <li>
-                                <a href={link.url} class="link-primary">
-                                    {link.name}
+                                <a href={link.url} target="_blank" rel="noopener noreferrer" class="link-primary">
+                                    {link.favicon ? (
+                                        <Fragment>
+                                            <span class="link-nowrap"><img src={link.favicon} alt="" width="16" height="16" loading="lazy" decoding="async" class="link-favicon" />{link.firstWord}</span>{link.rest}
+                                        </Fragment>
+                                    ) : (
+                                        link.name
+                                    )}
                                 </a>
                             </li>
                         ))}

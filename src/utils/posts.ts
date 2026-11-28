@@ -63,8 +63,7 @@ export async function getPostSeries(currentSlug: string): Promise<PostSeries> {
 
     while (prevSlug && postsMap.has(prevSlug)) {
         const prevPost = postsMap.get(prevSlug)!;
-        const prevPostSlug =
-            prevPost.slug ?? getSlugFromFilePath(prevPost.file);
+        const prevPostSlug = prevPost.slug ?? getSlugFromFilePath(prevPost.file);
         const prevFrontmatter = prevPost.frontmatter;
 
         seriesPosts.unshift({
@@ -78,8 +77,7 @@ export async function getPostSeries(currentSlug: string): Promise<PostSeries> {
         prevSlug = prevFrontmatter.prev;
     }
 
-    const currentPostSlug =
-        currentPost.slug ?? getSlugFromFilePath(currentPost.file);
+    const currentPostSlug = currentPost.slug ?? getSlugFromFilePath(currentPost.file);
     seriesPosts.push({
         title: currentFrontmatter.title,
         slug: currentPostSlug,
@@ -90,8 +88,7 @@ export async function getPostSeries(currentSlug: string): Promise<PostSeries> {
 
     while (nextSlug && postsMap.has(nextSlug)) {
         const nextPost = postsMap.get(nextSlug)!;
-        const nextPostSlug =
-            nextPost.slug ?? getSlugFromFilePath(nextPost.file);
+        const nextPostSlug = nextPost.slug ?? getSlugFromFilePath(nextPost.file);
         const nextFrontmatter = nextPost.frontmatter;
 
         seriesPosts.push({
